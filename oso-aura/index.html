@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oso de Aura Museum · Modelos 3D</title>
+<meta name="description" content="Llavero de oso en tres colores con el logo de Aura Museum en la camiseta.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Oso de Aura Museum">
+<meta property="og:description" content="Ábrelo y gíralo en 3D. Llavero de oso en tres colores con el logo de Aura Museum en la camiseta.">
+<meta property="og:url" content="https://diegofuenteslamoneda.github.io/modelos/oso-aura/">
+<meta property="og:image" content="https://diegofuenteslamoneda.github.io/modelos/oso-aura/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;500;600&display=swap">
+<script type="importmap">{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root { --bg: #F3F4F1; --panel: #FFFFFF; --fg: #1D211F; --muted: #5E6661; --line: #DCDFDA; --sunk: #E8EAE5; --accent: #2F6F5E;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif; --body: "Inter", "Segoe UI", system-ui, sans-serif }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #151816; --panel: #1E2220; --fg: #E8ECE9; --muted: #9AA39E; --line: #313733; --sunk: #262B28; --accent: #6FC2A8; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #151816; --panel: #1E2220; --fg: #E8ECE9; --muted: #9AA39E; --line: #313733; --sunk: #262B28; --accent: #6FC2A8; color-scheme: dark }
+* { box-sizing: border-box }
+html, body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--body) }
+a { color: var(--accent) }
+.top { display: flex; align-items: center; gap: 12px; padding: 10px max(16px, env(safe-area-inset-left)) 10px max(16px, env(safe-area-inset-right));
+  border-bottom: 1px solid var(--line); background: var(--panel) }
+.top a { text-decoration: none; font-weight: 500; font-size: .92rem }
+.marca { margin-left: auto; color: var(--muted); font-size: .85rem }
+.cuerpo { display: grid; grid-template-columns: 1fr; min-height: calc(100dvh - 46px) }
+@media (min-width: 900px) { .cuerpo { grid-template-columns: 1fr 360px } .info { border-left: 1px solid var(--line) } }
+.visor { display: flex; flex-direction: column; min-width: 0 }
+.escena { position: relative; height: min(68dvh, 620px); background: var(--sunk) }
+@media (min-width: 900px) { .escena { height: auto; flex: 1 } }
+.escena canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab }
+.escena canvas:active { cursor: grabbing }
+.escena > img { width: 100%; height: 100%; object-fit: contain; display: block }
+.estado { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); text-align: center; padding: 16px; pointer-events: none }
+.modo { position: absolute; top: 10px; right: 10px; display: inline-flex; gap: 4px; padding: 4px; border-radius: 10px;
+  background: color-mix(in srgb, var(--panel) 88%, transparent); box-shadow: 0 1px 3px rgba(0,0,0,.15); z-index: 2 }
+.modo button { font: 600 .86rem var(--body); color: var(--muted); background: none; border: 0; padding: 7px 14px; border-radius: 7px; cursor: pointer }
+.modo button[aria-pressed="true"] { background: var(--accent); color: #fff }
+.barra { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; padding: 10px 16px; border-top: 1px solid var(--line);
+  background: var(--panel); font-size: .88rem; color: var(--muted) }
+.barra[hidden] { display: none }
+.barra label { display: flex; align-items: center; gap: 8px }
+.barra input[type=range] { width: 150px; accent-color: var(--accent) }
+.barra button { font: 500 .86rem var(--body); border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 7px; padding: 6px 12px; cursor: pointer }
+.ayuda { flex-basis: 100%; font-size: .8rem }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.info { padding: 22px 16px 40px; background: var(--panel) }
+.info h1 { font: 700 clamp(1.5rem, 4vw, 1.9rem)/1.15 var(--display); margin: 0 0 8px; text-wrap: balance; letter-spacing: -.01em }
+.info p { margin: 0 0 18px; color: var(--muted) }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; font-variant-numeric: tabular-nums }
+dt { color: var(--muted) } dd { margin: 0 }
+.etiqueta { display: inline-block; font-size: .74rem; font-weight: 600; padding: 2px 9px; border-radius: 99px; background: #FBEBD2; color: #8A5200; margin-bottom: 10px }
+.nota { margin-top: 22px; font-size: .84rem; color: var(--muted) }
+</style>
+</head>
+<body>
+<header class="top"><a href="../">← Todos los modelos</a><span class="marca">Modelos 3D</span></header>
+<div class="cuerpo">
+  <section class="visor" aria-label="Visor 3D">
+    <div class="escena" id="escena">
+      <div class="modo" id="modo" role="group" aria-label="Vista">
+        <button type="button" data-modo="3d" aria-pressed="true">3D</button>
+        <button type="button" data-modo="foto" aria-pressed="false">Foto</button>
+      </div>
+      <div id="lienzo" style="position:absolute;inset:0"><div class="estado" id="estado">Cargando el modelo 3D…</div></div>
+    </div>
+    <div class="barra" id="barra">
+      <label>Luz <input type="range" id="luz" min="0" max="360" value="135" aria-label="Dirección de la luz"></label>
+      <label><input type="checkbox" id="giro" checked> Girar solo</label>
+      <button type="button" id="centrar">Centrar</button>
+      <span class="ayuda">Arrastra para girar · pellizca o usa la rueda para acercar · dos dedos para mover</span>
+    </div>
+  </section>
+  <article class="info">
+    
+    <h1>Oso de Aura Museum</h1>
+    <p>Llavero de oso en tres colores con el logo de Aura Museum en la camiseta.</p>
+    <dl>
+      <dt>Medidas</dt><dd>38 × 33 × 45 mm</dd>
+      <dt>Colores</dt><dd>Marrón, blanco y negro</dd>
+    </dl>
+    <p class="nota">Impreso en 3D bajo pedido. El modelo del visor está simplificado: la pieza real tiene más detalle.</p>
+  </article>
+</div>
+<script type="module">
+const M = {"nombre": "Oso de Aura Museum", "m3d": "modelo.m3d", "foto": "foto.jpg"};
+const lienzo = document.getElementById("lienzo"), barra = document.getElementById("barra");
+const luz = document.getElementById("luz"), giro = document.getElementById("giro");
+let tres = null, pedido = 0, modo = "3d", TRES = null, DATOS = null;
+const cargarTres = () => TRES ||= Promise.all([import("three"), import("three/addons/controls/OrbitControls.js"),
+  import("three/addons/utils/BufferGeometryUtils.js")]).then(([THREE, oc, bgu]) => ({ THREE, OrbitControls: oc.OrbitControls, bgu }));
+
+async function leerModelo(url, progreso) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const total = +r.headers.get("content-length") || 0;
+  const trozos = []; let llevo = 0; const lector = r.body.getReader();
+  for (;;) { const { done, value } = await lector.read(); if (done) break; trozos.push(value); llevo += value.length; progreso(llevo, total) }
+  let buf = await new Blob(trozos).arrayBuffer();
+  const u8 = new Uint8Array(buf, 0, 2);
+  if (u8[0] === 0x1f && u8[1] === 0x8b)  // gzip (si el servidor no lo ha descomprimido ya)
+    buf = await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+  const dv = new DataView(buf);
+  if (dv.getUint32(0, true) !== 0x3144334d) throw new Error("formato desconocido");  // «M3D1»
+  const n = dv.getUint32(4, true);
+  const cab = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 8, n)));
+  let off = 8 + n;
+  const piezas = cab.piezas.map(p => {
+    const q = new Uint16Array(buf.slice(off, off + p.nv * 6)); off += p.nv * 6;
+    const idx = new Uint32Array(buf.slice(off, off + p.nt * 12)); off += p.nt * 12;
+    const pos = new Float32Array(q.length);
+    for (let i = 0; i < q.length; i++) { const k = i % 3; pos[i] = cab.min[k] + q[i] / 65535 * (cab.max[k] - cab.min[k]) }
+    return { ...p, pos, idx };
+  });
+  return { ...cab, piezas };
+}
+
+function quitarTres() {
+  if (!tres) return;
+  const t = tres; tres = null;
+  cancelAnimationFrame(t.raf); t.ro.disconnect(); t.controles.dispose();
+  t.escena.traverse(o => { o.geometry?.dispose(); o.material?.dispose() });
+  t.render.dispose(); t.render.forceContextLoss?.(); t.render.domElement.remove();
+}
+
+async function montarTres() {
+  const mio = ++pedido;
+  lienzo.innerHTML = `<div class="estado" id="estado">Cargando el modelo 3D…</div>`;
+  const estado = t => { const e = document.getElementById("estado"); if (e) e.textContent = t };
+  let T;
+  try {
+    [T, DATOS] = await Promise.all([cargarTres(), DATOS || leerModelo(M.m3d, (a, b) =>
+      estado(`Cargando el modelo 3D… ${(a / 1e6).toFixed(1)}${b ? ` de ${(b / 1e6).toFixed(1)}` : ""} MB`))]);
+  } catch (err) {
+    if (mio === pedido) estado(`No se ha podido cargar el 3D (${err.message}). Prueba la pestaña Foto.`);
+    return;
+  }
+  if (mio !== pedido || modo !== "3d") return;
+  estado("Preparando…");
+  await new Promise(r => setTimeout(r, 20));
+  const { THREE, OrbitControls, bgu } = T, datos = DATOS;
+  const render = new THREE.WebGLRenderer({ antialias: true });
+  render.setPixelRatio(Math.min(devicePixelRatio, 2));
+  render.shadowMap.enabled = true; render.shadowMap.type = THREE.PCFSoftShadowMap;
+  render.toneMapping = THREE.ACESFilmicToneMapping; render.toneMappingExposure = 1.05;
+  const escena = new THREE.Scene();
+  escena.background = new THREE.Color(getComputedStyle(document.body).getPropertyValue("--sunk").trim() || "#E8EAE5");
+  const grupo = new THREE.Group();
+  for (const p of datos.piezas) {
+    let g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(p.pos, 3));
+    g.setIndex(new THREE.BufferAttribute(p.idx, 1));
+    g = bgu.toCreasedNormals(g, Math.PI / 6);
+    const malla = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: p.color, roughness: .78, metalness: 0 }));
+    malla.castShadow = malla.receiveShadow = true;
+    grupo.add(malla);
+  }
+  // Un relieve plano (cuadro) se cuelga como un cuadro; lo demás se apoya en el suelo (Z de la impresora hacia arriba).
+  const tam = datos.max.map((v, i) => v - datos.min[i]);
+  const cuadro = tam[2] < 0.2 * Math.max(tam[0], tam[1]);
+  if (!cuadro) grupo.rotation.x = -Math.PI / 2;
+  const pivote = new THREE.Group(); pivote.add(grupo); escena.add(pivote);
+  const caja = new THREE.Box3().setFromObject(grupo), centro = caja.getCenter(new THREE.Vector3());
+  grupo.position.sub(centro);
+  const radio = caja.getSize(new THREE.Vector3()).length() / 2;
+  const camara = new THREE.PerspectiveCamera(35, 1, radio / 100, radio * 20);
+  escena.add(new THREE.HemisphereLight(0xffffff, 0x8a8478, 0.9));
+  const sol = new THREE.DirectionalLight(0xfff4e6, 2.6);
+  sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048);
+  Object.assign(sol.shadow.camera, { left: -radio, right: radio, top: radio, bottom: -radio, near: radio * .1, far: radio * 6 });
+  sol.shadow.bias = -0.0004; sol.shadow.normalBias = radio * 0.0015;
+  escena.add(sol, sol.target);
+  const relleno = new THREE.DirectionalLight(0xdfe8ff, 0.35); escena.add(relleno);
+  const ponLuz = () => {
+    const a = luz.value * Math.PI / 180;
+    if (cuadro) sol.position.set(Math.cos(a) * radio * 2, Math.sin(a) * radio * 2, radio * 0.9);   // rasante sobre el cuadro
+    else sol.position.set(Math.cos(a) * radio * 2, radio * 2.2, Math.sin(a) * radio * 2);
+    relleno.position.set(-sol.position.x, radio, -sol.position.z + radio);
+  };
+  ponLuz(); luz.oninput = ponLuz;
+  const controles = new OrbitControls(camara, render.domElement);
+  controles.enableDamping = true; controles.minDistance = radio * 0.15; controles.maxDistance = radio * 8;
+  controles.autoRotateSpeed = cuadro ? 0 : 1.2;
+  // Los cuadros no giran solos: se balancean un poco para que se vea el relieve; al tocar, se para.
+  let t0 = performance.now(), base = null;
+  const mover = () => {
+    if (!giro.checked) return;
+    if (!cuadro) { controles.autoRotate = true; return }
+    const s = Math.sin((performance.now() - t0) / 2600) * 0.45;
+    camara.position.set(Math.sin(s) * radio * 2.6, -radio * 0.2, Math.cos(s) * radio * 2.6);
+  };
+  giro.onchange = () => { controles.autoRotate = !cuadro && giro.checked; t0 = performance.now() };
+  controles.addEventListener("start", () => { giro.checked = false; controles.autoRotate = false });
+  const centrar = () => {
+    if (cuadro) camara.position.set(radio * 0.35, -radio * 0.25, radio * 2.6);
+    else camara.position.set(radio * 1.6, radio * 1.1, radio * 2.0);
+    controles.target.set(0, 0, 0); controles.update();
+  };
+  centrar(); document.getElementById("centrar").onclick = centrar;
+  lienzo.innerHTML = ""; lienzo.append(render.domElement);
+  const ajustar = () => {
+    const w = lienzo.clientWidth, h = lienzo.clientHeight; if (!w || !h) return;
+    render.setSize(w, h, false); camara.aspect = w / h; camara.updateProjectionMatrix();
+  };
+  const ro = new ResizeObserver(ajustar); ro.observe(lienzo); ajustar();
+  const t = { render, escena, controles, ro, raf: 0 };
+  const bucle = () => { t.raf = requestAnimationFrame(bucle); mover(); controles.update(); render.render(escena, camara) };
+  bucle(); tres = t;
+}
+
+function verModo(m) {
+  modo = m; quitarTres(); pedido++;
+  for (const b of document.querySelectorAll("#modo button")) b.setAttribute("aria-pressed", String(b.dataset.modo === m));
+  barra.hidden = m !== "3d";
+  if (m === "3d") montarTres();
+  else lienzo.innerHTML = `<img src="${M.foto}" alt="${M.nombre.replace(/"/g, "&quot;")}">`;
+}
+document.getElementById("modo").addEventListener("click", e => { const b = e.target.closest("button"); if (b && b.dataset.modo !== modo) verModo(b.dataset.modo) });
+verModo("3d");
+</script>
+</body>
+</html>

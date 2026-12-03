@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modelos 3D</title>
+<meta name="description" content="Modelos impresos en 3D bajo pedido. Ábrelos y gíralos en 3D.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Modelos 3D">
+<meta property="og:description" content="Modelos impresos en 3D bajo pedido. Ábrelos y gíralos en 3D.">
+<meta property="og:url" content="https://diegofuenteslamoneda.github.io/modelos/">
+<meta property="og:image" content="https://diegofuenteslamoneda.github.io/modelos/oso-aura/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root { --bg: #F3F4F1; --panel: #FFFFFF; --fg: #1D211F; --muted: #5E6661; --line: #DCDFDA; --sunk: #E8EAE5; --accent: #2F6F5E;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif; --body: "Inter", "Segoe UI", system-ui, sans-serif }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #151816; --panel: #1E2220; --fg: #E8ECE9; --muted: #9AA39E; --line: #313733; --sunk: #262B28; --accent: #6FC2A8; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #151816; --panel: #1E2220; --fg: #E8ECE9; --muted: #9AA39E; --line: #313733; --sunk: #262B28; --accent: #6FC2A8; color-scheme: dark }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--body) }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 32px max(16px, env(safe-area-inset-right)) 56px max(16px, env(safe-area-inset-left)) }
+h1 { font: 700 clamp(1.9rem, 5vw, 2.6rem)/1.1 var(--display); margin: 0; letter-spacing: -.01em }
+.sub { color: var(--muted); margin: 8px 0 26px }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px }
+.tarjeta { display: flex; flex-direction: column; gap: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  overflow: hidden; text-decoration: none; color: var(--fg); padding-bottom: 14px }
+.tarjeta:hover { border-color: var(--muted) }
+.tarjeta:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.tarjeta img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--sunk); margin-bottom: 8px; display: block }
+.t-nombre { font-weight: 600; padding: 0 14px }
+.t-med { color: var(--muted); font-size: .88rem; padding: 0 14px; font-variant-numeric: tabular-nums }
+.etiqueta { align-self: flex-start; margin: 4px 14px 0; font-size: .74rem; font-weight: 600; padding: 2px 9px; border-radius: 99px; background: #FBEBD2; color: #8A5200 }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Modelos 3D</h1>
+  <p class="sub">Impresos en 3D bajo pedido. Toca uno para verlo en 3D: gíralo, acércate y mueve la luz.</p>
+  <div class="rejilla">
+    <a class="tarjeta" href="oso-aura/"><img src="oso-aura/mini.jpg" alt="" loading="lazy"><span class="t-nombre">Oso de Aura Museum</span><span class="t-med">38 × 33 × 45 mm</span></a>
+    <a class="tarjeta" href="corazon-aura/"><img src="corazon-aura/mini.jpg" alt="" loading="lazy"><span class="t-nombre">Corazón de corazones</span><span class="t-med">Unos 45 × 50 mm (tamaño final por definir)</span><span class=etiqueta>Prototipo</span></a>
+    <a class="tarjeta" href="cuadro-elche-a/"><img src="cuadro-elche-a/mini.jpg" alt="" loading="lazy"><span class="t-nombre">Cuadro del Palmeral de Elche · cuadrado</span><span class="t-med">30 × 30 cm, relieve de 23 mm</span></a>
+    <a class="tarjeta" href="cuadro-elche-b/"><img src="cuadro-elche-b/mini.jpg" alt="" loading="lazy"><span class="t-nombre">Cuadro del Palmeral de Elche · apaisado</span><span class="t-med">30 × 20 cm, relieve de 23 mm</span></a>
+  </div>
+</main>
+</body>
+</html>
